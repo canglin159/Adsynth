@@ -7,6 +7,55 @@ export const Route = createFileRoute("/blog/")({
 
 const ARTICLES = [
   {
+    id: "facebook-ads-cost-local-businesses-2026",
+    title: "How Much Do Facebook Ads Cost for Local Businesses in 2026?",
+    summary: "Complete breakdown of Facebook ad costs by industry. Real benchmarks for HVAC, dental, plumbing, and more.",
+    date: "July 3, 2026",
+    category: "Advertising Strategy",
+  },
+  {
+    id: "google-ads-vs-facebook-ads-plumbers",
+    title: "Google Ads vs Facebook Ads for Plumbers: Which Delivers Better ROI?",
+    summary: "Should plumbers invest in Google or Facebook? Cost, lead quality, and ROI comparison with 2026 benchmarks.",
+    date: "July 3, 2026",
+    category: "Plumbing Marketing",
+  },
+  {
+    id: "ai-vs-traditional-agency-cost-comparison",
+    title: "AI vs Traditional Ad Agencies: Cost Comparison for Small Businesses",
+    summary: "Side-by-side comparison: AI-generated creatives vs agency retainers. See how much local businesses save.",
+    date: "July 3, 2026",
+    category: "Technology",
+  },
+  {
+    id: "seasonal-ad-strategies-hvac-year-round",
+    title: "Seasonal Ad Strategies for HVAC Companies: Year-Round Lead Generation",
+    summary: "Master seasonal HVAC advertising with month-by-month strategies. Keep your schedule full through every season.",
+    date: "July 3, 2026",
+    category: "HVAC Marketing",
+  },
+  {
+    id: "real-estate-ad-creative-ideas-2026",
+    title: "Real Estate Ad Creative Ideas That Generate Quality Leads in 2026",
+    summary: "10 proven ad creative strategies for real estate agents. Listing ads, agent branding, and lead magnets that convert.",
+    date: "July 3, 2026",
+    category: "Real Estate Marketing",
+  },
+  {
+    id: "local-service-ads-med-spas-guide-2026",
+    title: "The Complete Guide to Advertising for Med Spas in 2026",
+    summary: "Platform-specific strategies for Botox, fillers, laser, and body contouring ads. Compliance guidance included.",
+    date: "July 3, 2026",
+    category: "Med Spa Marketing",
+  },
+  {
+    id: "best-ad-creatives-landscaping-companies",
+    title: "Best Ad Creatives for Landscaping Companies That Actually Convert",
+    summary: "Before-and-after ads, seasonal campaigns, and video scripts that generate landscaping leads — not just likes.",
+    date: "July 3, 2026",
+    category: "Landscaping Marketing",
+  },
+  {
     id: "facebook-ads-for-hvac-guide-2026",
     title: "Facebook Ads for HVAC Companies: The Complete Guide 2026",
     summary: "Learn how to dominate the HVAC market with Facebook ads in 2026. Discover the best ad creatives and targeting strategies.",
