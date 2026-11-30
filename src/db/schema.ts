@@ -66,6 +66,34 @@ CREATE TABLE IF NOT EXISTS projects (
     CHECK (status IN ('active', 'archived', 'completed')),
   created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Free previews (free sample / free ad audit requests, no account needed)
+CREATE TABLE IF NOT EXISTS free_previews (
+  id                TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  email             TEXT NOT NULL,
+  business_name     TEXT NOT NULL DEFAULT '',
+  industry          TEXT NOT NULL DEFAULT '',
+  target_audience   TEXT DEFAULT '',
+  ad_platform       TEXT NOT NULL DEFAULT 'facebook',
+  generated_creative TEXT DEFAULT '',
+  created_at        TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Unified leads (all inbound sources: contact, free sample, free audit, ...)
+CREATE TABLE IF NOT EXISTS leads (
+  id              TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  name            TEXT NOT NULL DEFAULT '',
+  email           TEXT NOT NULL,
+  business_name   TEXT DEFAULT '',
+  phone           TEXT DEFAULT '',
+  source          TEXT NOT NULL DEFAULT 'website'
+    CHECK (source IN ('contact', 'free_sample', 'free_audit', 'lead_magnet', 'website')),
+  status          TEXT NOT NULL DEFAULT 'new'
+    CHECK (status IN ('new', 'contacted', 'qualified', 'lost', 'converted')),
+  notes           TEXT DEFAULT '',
+  created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
+);
 `;
 
 export interface User {
@@ -105,6 +133,44 @@ export interface ContactMessage {
   source: string;
   read: number;
   created_at: string;
+}
+
+export interface FreePreview {
+  id: string;
+  email: string;
+  business_name: string;
+  industry: string;
+  target_audience: string;
+  ad_platform: string;
+  generated_creative: string;
+  created_at: string;
+}
+
+export type LeadSource =
+  | "contact"
+  | "free_sample"
+  | "free_audit"
+  | "lead_magnet"
+  | "website";
+
+export type LeadStatus =
+  | "new"
+  | "contacted"
+  | "qualified"
+  | "lost"
+  | "converted";
+
+export interface Lead {
+  id: string;
+  name: string;
+  email: string;
+  business_name: string;
+  phone: string;
+  source: LeadSource;
+  status: LeadStatus;
+  notes: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Project {
