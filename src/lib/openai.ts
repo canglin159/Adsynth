@@ -54,6 +54,31 @@ export interface GeneratedCreative {
   suggestions: string[];
 }
 
+export interface AdAuditBrief {
+  businessName: string;
+  industry: string;
+  website?: string;
+  targetAudience?: string;
+  goals?: string;
+}
+
+export interface AdAudit {
+  /** Overall ad-readiness score (0-100) */
+  score: number;
+  /** Alias of score, used by some views */
+  overallScore: number;
+  /** Recommended tone of voice for this business */
+  tone: string;
+  /** Actionable recommendations */
+  recommendations: string[];
+  /** Short market/competitive insight */
+  marketInsights: string;
+  /** How this business compares to its industry benchmark */
+  industryBenchmark: string;
+  /** Estimated impact of applying the recommendations */
+  estimatedImpact: string;
+}
+
 // ---------------------------------------------------------------------------
 // Prompt builders
 // ---------------------------------------------------------------------------
@@ -124,6 +149,69 @@ export async function generateCreative(
     visualDescription: parsed.visualDescription ?? "",
     marketingAngle: parsed.marketingAngle ?? "",
     suggestions: parsed.suggestions ?? [],
+  };
+}
+
+/**
+ * Generate a free ad audit for a local business using OpenAI.
+ * Returns a structured, presentable audit.
+ */
+export async function generateAdAudit(brief: AdAuditBrief): Promise<AdAudit> {
+  const openai = getOpenAI();
+
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are a senior performance-marketing strategist for local service businesses. Return your analysis in JSON format.",
+      },
+      {
+        role: "user",
+        content: `Audit the advertising readiness of this local business:
+
+Business Name: ${brief.businessName}
+Industry: ${brief.industry}
+Website: ${brief.website || "not provided"}
+Target Audience: ${brief.targetAudience || "not provided"}
+Goals: ${brief.goals || "more qualified leads"}
+
+Return a JSON object with these fields:
+- "score": integer 0-100 rating their current ad readiness
+- "tone": recommended brand tone of voice (one or two words)
+- "recommendations": array of 4-6 specific, actionable recommendations
+- "marketInsights": 2-3 sentences on the market opportunity for this industry
+- "industryBenchmark": one short sentence comparing them to industry norms
+- "estimatedImpact": one short phrase on the lift they could expect (e.g. "2-3x more qualified leads")`,
+      },
+    ],
+    response_format: { type: "json_object" },
+    temperature: 0.7,
+    max_tokens: 900,
+  });
+
+  const content = response.choices[0]?.message?.content;
+  if (!content) {
+    throw new Error("No content returned from OpenAI");
+  }
+
+  const parsed = JSON.parse(content) as Partial<AdAudit>;
+  const score =
+    typeof parsed.score === "number"
+      ? Math.round(parsed.score)
+      : typeof parsed.overallScore === "number"
+        ? Math.round(parsed.overallScore)
+        : 70;
+
+  return {
+    score,
+    overallScore: score,
+    tone: parsed.tone ?? "professional",
+    recommendations: parsed.recommendations ?? [],
+    marketInsights: parsed.marketInsights ?? "",
+    industryBenchmark: parsed.industryBenchmark ?? "",
+    estimatedImpact: parsed.estimatedImpact ?? "",
   };
 }
 

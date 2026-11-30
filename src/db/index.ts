@@ -11,7 +11,18 @@
  * NEVER import this in client components or hooks.
  */
 
-import { SCHEMA_SQL, type User, type CreativeRequest, type Project, type ContactMessage, type Referral, type ReferralCredit, type FreePreview, type BrandSettings } from "./schema";
+import {
+  SCHEMA_SQL,
+  type User,
+  type CreativeRequest,
+  type Project,
+  type ContactMessage,
+  type Referral,
+  type ReferralCredit,
+  type FreePreview,
+  type BrandSettings,
+  type Lead,
+} from "./schema";
 
 // ---------------------------------------------------------------------------
 // Singleton DB connection
@@ -19,7 +30,7 @@ import { SCHEMA_SQL, type User, type CreativeRequest, type Project, type Contact
 
 let _db: any = null;
 
-async function getDb() {
+export async function getDb() {
   if (_db) return _db;
 
   const { join } = await import("node:path");
@@ -443,7 +454,7 @@ export async function markReferralCreditsUsed(userId: string, amountCents: numbe
 }
 
 // ---------------------------------------------------------------------------
-// Free preview helpers
+// Free preview helpers (free sample / free ad audit — no account required)
 // ---------------------------------------------------------------------------
 
 export async function createFreePreview(data: {
@@ -461,19 +472,30 @@ export async function createFreePreview(data: {
   `);
   return stmt.get({
     $email: data.email,
-    $business_name: data.business_name,
-    $industry: data.industry,
+    $business_name: data.business_name ?? "",
+    $industry: data.industry ?? "",
     $target_audience: data.target_audience ?? "",
     $ad_platform: data.ad_platform ?? "facebook",
   }) as FreePreview;
 }
 
-export async function updateFreePreviewCreative(id: string, creativeJson: string): Promise<FreePreview> {
+export async function getFreePreviewById(
+  id: string
+): Promise<FreePreview | undefined> {
+  const db = await getDb();
+  const stmt = db.prepare("SELECT * FROM free_previews WHERE id = ?");
+  return stmt.get(id) as FreePreview | undefined;
+}
+
+export async function updateFreePreviewCreative(
+  id: string,
+  generatedCreative: string
+): Promise<FreePreview | undefined> {
   const db = await getDb();
   const stmt = db.prepare(
     "UPDATE free_previews SET generated_creative = ? WHERE id = ? RETURNING *"
   );
-  return stmt.get(creativeJson, id) as FreePreview;
+  return stmt.get(generatedCreative, id) as FreePreview | undefined;
 }
 
 export async function markFreePreviewSubscribed(id: string): Promise<FreePreview> {
@@ -549,6 +571,77 @@ export async function checkUserHasProjects(userId: string): Promise<boolean> {
   const db = await getDb();
   const result = db.prepare("SELECT COUNT(*) as c FROM projects WHERE user_id = ?").get(userId) as { c: number };
   return result.c > 0;
+}
+
+// ---------------------------------------------------------------------------
+// Lead helpers (unified inbound leads: contact, free sample, free audit, ...)
+// ---------------------------------------------------------------------------
+
+export async function createLead(data: {
+  name: string;
+  email: string;
+  business_name?: string;
+  phone?: string;
+  source?: Lead["source"];
+  notes?: string;
+}): Promise<Lead> {
+  const db = await getDb();
+  const stmt = db.prepare(`
+    INSERT INTO leads (name, email, business_name, phone, source, notes)
+    VALUES ($name, $email, $business_name, $phone, $source, $notes)
+    RETURNING *
+  `);
+  return stmt.get({
+    $name: data.name ?? "",
+    $email: data.email,
+    $business_name: data.business_name ?? "",
+    $phone: data.phone ?? "",
+    $source: data.source ?? "website",
+    $notes: data.notes ?? "",
+  }) as Lead;
+}
+
+export async function getLeadById(id: string): Promise<Lead | undefined> {
+  const db = await getDb();
+  const stmt = db.prepare("SELECT * FROM leads WHERE id = ?");
+  return stmt.get(id) as Lead | undefined;
+}
+
+export async function getAllLeads(): Promise<Lead[]> {
+  const db = await getDb();
+  return db
+    .prepare("SELECT * FROM leads ORDER BY created_at DESC")
+    .all() as Lead[];
+}
+
+export async function updateLead(
+  id: string,
+  updates: Partial<Pick<Lead, "status" | "notes">>
+): Promise<Lead | undefined> {
+  const db = await getDb();
+  const fields: string[] = [];
+  const values: unknown[] = [];
+
+  if (updates.status !== undefined) {
+    fields.push("status = ?");
+    values.push(updates.status);
+  }
+  if (updates.notes !== undefined) {
+    fields.push("notes = ?");
+    values.push(updates.notes);
+  }
+
+  if (fields.length === 0) {
+    return getLeadById(id);
+  }
+
+  fields.push("updated_at = datetime('now')");
+  values.push(id);
+
+  const stmt = db.prepare(
+    `UPDATE leads SET ${fields.join(", ")} WHERE id = ? RETURNING *`
+  );
+  return stmt.get(...values) as Lead | undefined;
 }
 
 // ---------------------------------------------------------------------------
