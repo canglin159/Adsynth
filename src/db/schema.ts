@@ -90,17 +90,17 @@ CREATE TABLE IF NOT EXISTS referral_credits (
   created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
--- Free previews (sample creative generation)
+-- Free previews (sample creative generation, no account required)
 CREATE TABLE IF NOT EXISTS free_previews (
-  id              TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
-  email           TEXT NOT NULL,
-  business_name   TEXT NOT NULL,
-  industry        TEXT NOT NULL,
-  target_audience TEXT DEFAULT '',
-  ad_platform     TEXT NOT NULL DEFAULT 'facebook',
+  id                TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  email             TEXT NOT NULL,
+  business_name     TEXT NOT NULL DEFAULT '',
+  industry          TEXT NOT NULL DEFAULT '',
+  target_audience   TEXT DEFAULT '',
+  ad_platform       TEXT NOT NULL DEFAULT 'facebook',
   generated_creative TEXT DEFAULT '',
-  subscribed      INTEGER NOT NULL DEFAULT 0,
-  created_at      TEXT NOT NULL DEFAULT (datetime('now'))
+  subscribed        INTEGER NOT NULL DEFAULT 0,
+  created_at        TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 -- Brand settings (onboarding flow)
@@ -111,6 +111,22 @@ CREATE TABLE IF NOT EXISTS brand_settings (
   brand_tone      TEXT NOT NULL DEFAULT 'professional',
   style_preferences TEXT DEFAULT '',
   logo_url        TEXT DEFAULT '',
+  created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Unified leads (all inbound sources: contact, free sample, free audit, ...)
+CREATE TABLE IF NOT EXISTS leads (
+  id              TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+  name            TEXT NOT NULL DEFAULT '',
+  email           TEXT NOT NULL,
+  business_name   TEXT DEFAULT '',
+  phone           TEXT DEFAULT '',
+  source          TEXT NOT NULL DEFAULT 'website'
+    CHECK (source IN ('contact', 'free_sample', 'free_audit', 'lead_magnet', 'website')),
+  status          TEXT NOT NULL DEFAULT 'new'
+    CHECK (status IN ('new', 'contacted', 'qualified', 'lost', 'converted')),
+  notes           TEXT DEFAULT '',
   created_at      TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -153,6 +169,33 @@ export interface ContactMessage {
   source: string;
   read: number;
   created_at: string;
+}
+
+export type LeadSource =
+  | "contact"
+  | "free_sample"
+  | "free_audit"
+  | "lead_magnet"
+  | "website";
+
+export type LeadStatus =
+  | "new"
+  | "contacted"
+  | "qualified"
+  | "lost"
+  | "converted";
+
+export interface Lead {
+  id: string;
+  name: string;
+  email: string;
+  business_name: string;
+  phone: string;
+  source: LeadSource;
+  status: LeadStatus;
+  notes: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Project {
