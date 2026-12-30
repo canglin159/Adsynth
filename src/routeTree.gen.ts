@@ -21,6 +21,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as LocationsTampaRouteImport } from './routes/locations/tampa'
 import { Route as LocationsStLouisRouteImport } from './routes/locations/st-louis'
+import { Route as LocationsSeattleRouteImport } from './routes/locations/seattle'
 import { Route as LocationsSanDiegoRouteImport } from './routes/locations/san-diego'
 import { Route as LocationsSanAntonioRouteImport } from './routes/locations/san-antonio'
 import { Route as LocationsSaltLakeCityRouteImport } from './routes/locations/salt-lake-city'
@@ -28,6 +29,7 @@ import { Route as LocationsSacramentoRouteImport } from './routes/locations/sacr
 import { Route as LocationsRaleighRouteImport } from './routes/locations/raleigh'
 import { Route as LocationsPortlandRouteImport } from './routes/locations/portland'
 import { Route as LocationsPittsburghRouteImport } from './routes/locations/pittsburgh'
+import { Route as LocationsPhoenixRouteImport } from './routes/locations/phoenix'
 import { Route as LocationsOrlandoRouteImport } from './routes/locations/orlando'
 import { Route as LocationsNashvilleRouteImport } from './routes/locations/nashville'
 import { Route as LocationsMinneapolisRouteImport } from './routes/locations/minneapolis'
@@ -37,12 +39,16 @@ import { Route as LocationsKansasCityRouteImport } from './routes/locations/kans
 import { Route as LocationsIndianapolisRouteImport } from './routes/locations/indianapolis'
 import { Route as LocationsHoustonRouteImport } from './routes/locations/houston'
 import { Route as LocationsDenverRouteImport } from './routes/locations/denver'
+import { Route as LocationsDallasRouteImport } from './routes/locations/dallas'
 import { Route as LocationsColumbusRouteImport } from './routes/locations/columbus'
 import { Route as LocationsClevelandRouteImport } from './routes/locations/cleveland'
 import { Route as LocationsCincinnatiRouteImport } from './routes/locations/cincinnati'
+import { Route as LocationsChicagoRouteImport } from './routes/locations/chicago'
 import { Route as LocationsCharlotteRouteImport } from './routes/locations/charlotte'
+import { Route as LocationsBostonRouteImport } from './routes/locations/boston'
 import { Route as LocationsBaltimoreRouteImport } from './routes/locations/baltimore'
 import { Route as LocationsAustinRouteImport } from './routes/locations/austin'
+import { Route as LocationsAtlantaRouteImport } from './routes/locations/atlanta'
 import { Route as IndustriesRoofingRouteImport } from './routes/industries/roofing'
 import { Route as IndustriesRestaurantRouteImport } from './routes/industries/restaurant'
 import { Route as IndustriesRealEstateRouteImport } from './routes/industries/real-estate'
@@ -53,7 +59,9 @@ import { Route as IndustriesHvacRouteImport } from './routes/industries/hvac'
 import { Route as IndustriesDentalRouteImport } from './routes/industries/dental'
 import { Route as IndustriesAutoDetailingRouteImport } from './routes/industries/auto-detailing'
 import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
+import { Route as DashboardReferralsRouteImport } from './routes/dashboard/referrals'
 import { Route as DashboardProjectsRouteImport } from './routes/dashboard/projects'
+import { Route as DashboardOnboardingRouteImport } from './routes/dashboard/onboarding'
 import { Route as DashboardCreativesRouteImport } from './routes/dashboard/creatives'
 import { Route as CaseStudiesLandscapingRouteImport } from './routes/case-studies/landscaping'
 import { Route as CaseStudiesHvacRouteImport } from './routes/case-studies/hvac'
@@ -61,12 +69,17 @@ import { Route as CaseStudiesDentalRouteImport } from './routes/case-studies/den
 import { Route as BlogWhyLocalBusinessesSwitchingToAiRouteImport } from './routes/blog/why-local-businesses-switching-to-ai'
 import { Route as BlogTop5AdStrategiesHvacRouteImport } from './routes/blog/top-5-ad-strategies-hvac'
 import { Route as BlogSeasonalAdStrategiesHvacYearRoundRouteImport } from './routes/blog/seasonal-ad-strategies-hvac-year-round'
+import { Route as BlogRoofingMarketingAiLeadsRouteImport } from './routes/blog/roofing-marketing-ai-leads'
 import { Route as BlogRealEstateAdCreativeIdeas2026RouteImport } from './routes/blog/real-estate-ad-creative-ideas-2026'
 import { Route as BlogLocalServiceAdsMedSpasGuide2026RouteImport } from './routes/blog/local-service-ads-med-spas-guide-2026'
+import { Route as BlogInstagramAdsForRestaurantsRouteImport } from './routes/blog/instagram-ads-for-restaurants'
 import { Route as BlogHowAiChangingAdvertisingRouteImport } from './routes/blog/how-ai-changing-advertising'
+import { Route as BlogGoogleDisplayAdsForPlumbersRouteImport } from './routes/blog/google-display-ads-for-plumbers'
 import { Route as BlogGoogleAdsVsFacebookAdsPlumbersRouteImport } from './routes/blog/google-ads-vs-facebook-ads-plumbers'
+import { Route as BlogFacebookAdsForHvacGuide2026RouteImport } from './routes/blog/facebook-ads-for-hvac-guide-2026'
 import { Route as BlogFacebookAdsCostLocalBusinesses2026RouteImport } from './routes/blog/facebook-ads-cost-local-businesses-2026'
 import { Route as BlogBestAdCreativesLandscapingCompaniesRouteImport } from './routes/blog/best-ad-creatives-landscaping-companies'
+import { Route as BlogBestAdCreativesForDentistsRouteImport } from './routes/blog/best-ad-creatives-for-dentists'
 import { Route as BlogAiVsTraditionalAgencyCostComparisonRouteImport } from './routes/blog/ai-vs-traditional-agency-cost-comparison'
 import { Route as AuthRegisterRouteImport } from './routes/auth/register'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
@@ -143,6 +156,11 @@ const LocationsStLouisRoute = LocationsStLouisRouteImport.update({
   path: '/locations/st-louis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsSeattleRoute = LocationsSeattleRouteImport.update({
+  id: '/locations/seattle',
+  path: '/locations/seattle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationsSanDiegoRoute = LocationsSanDiegoRouteImport.update({
   id: '/locations/san-diego',
   path: '/locations/san-diego',
@@ -176,6 +194,11 @@ const LocationsPortlandRoute = LocationsPortlandRouteImport.update({
 const LocationsPittsburghRoute = LocationsPittsburghRouteImport.update({
   id: '/locations/pittsburgh',
   path: '/locations/pittsburgh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsPhoenixRoute = LocationsPhoenixRouteImport.update({
+  id: '/locations/phoenix',
+  path: '/locations/phoenix',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsOrlandoRoute = LocationsOrlandoRouteImport.update({
@@ -223,6 +246,11 @@ const LocationsDenverRoute = LocationsDenverRouteImport.update({
   path: '/locations/denver',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsDallasRoute = LocationsDallasRouteImport.update({
+  id: '/locations/dallas',
+  path: '/locations/dallas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationsColumbusRoute = LocationsColumbusRouteImport.update({
   id: '/locations/columbus',
   path: '/locations/columbus',
@@ -238,9 +266,19 @@ const LocationsCincinnatiRoute = LocationsCincinnatiRouteImport.update({
   path: '/locations/cincinnati',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsChicagoRoute = LocationsChicagoRouteImport.update({
+  id: '/locations/chicago',
+  path: '/locations/chicago',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LocationsCharlotteRoute = LocationsCharlotteRouteImport.update({
   id: '/locations/charlotte',
   path: '/locations/charlotte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsBostonRoute = LocationsBostonRouteImport.update({
+  id: '/locations/boston',
+  path: '/locations/boston',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsBaltimoreRoute = LocationsBaltimoreRouteImport.update({
@@ -251,6 +289,11 @@ const LocationsBaltimoreRoute = LocationsBaltimoreRouteImport.update({
 const LocationsAustinRoute = LocationsAustinRouteImport.update({
   id: '/locations/austin',
   path: '/locations/austin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsAtlantaRoute = LocationsAtlantaRouteImport.update({
+  id: '/locations/atlanta',
+  path: '/locations/atlanta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesRoofingRoute = IndustriesRoofingRouteImport.update({
@@ -303,9 +346,19 @@ const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardReferralsRoute = DashboardReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardProjectsRoute = DashboardProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardOnboardingRoute = DashboardOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => DashboardRoute,
 } as any)
 const DashboardCreativesRoute = DashboardCreativesRouteImport.update({
@@ -346,6 +399,12 @@ const BlogSeasonalAdStrategiesHvacYearRoundRoute =
     path: '/blog/seasonal-ad-strategies-hvac-year-round',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogRoofingMarketingAiLeadsRoute =
+  BlogRoofingMarketingAiLeadsRouteImport.update({
+    id: '/blog/roofing-marketing-ai-leads',
+    path: '/blog/roofing-marketing-ai-leads',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogRealEstateAdCreativeIdeas2026Route =
   BlogRealEstateAdCreativeIdeas2026RouteImport.update({
     id: '/blog/real-estate-ad-creative-ideas-2026',
@@ -358,16 +417,34 @@ const BlogLocalServiceAdsMedSpasGuide2026Route =
     path: '/blog/local-service-ads-med-spas-guide-2026',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogInstagramAdsForRestaurantsRoute =
+  BlogInstagramAdsForRestaurantsRouteImport.update({
+    id: '/blog/instagram-ads-for-restaurants',
+    path: '/blog/instagram-ads-for-restaurants',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogHowAiChangingAdvertisingRoute =
   BlogHowAiChangingAdvertisingRouteImport.update({
     id: '/blog/how-ai-changing-advertising',
     path: '/blog/how-ai-changing-advertising',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BlogGoogleDisplayAdsForPlumbersRoute =
+  BlogGoogleDisplayAdsForPlumbersRouteImport.update({
+    id: '/blog/google-display-ads-for-plumbers',
+    path: '/blog/google-display-ads-for-plumbers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const BlogGoogleAdsVsFacebookAdsPlumbersRoute =
   BlogGoogleAdsVsFacebookAdsPlumbersRouteImport.update({
     id: '/blog/google-ads-vs-facebook-ads-plumbers',
     path: '/blog/google-ads-vs-facebook-ads-plumbers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogFacebookAdsForHvacGuide2026Route =
+  BlogFacebookAdsForHvacGuide2026RouteImport.update({
+    id: '/blog/facebook-ads-for-hvac-guide-2026',
+    path: '/blog/facebook-ads-for-hvac-guide-2026',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogFacebookAdsCostLocalBusinesses2026Route =
@@ -380,6 +457,12 @@ const BlogBestAdCreativesLandscapingCompaniesRoute =
   BlogBestAdCreativesLandscapingCompaniesRouteImport.update({
     id: '/blog/best-ad-creatives-landscaping-companies',
     path: '/blog/best-ad-creatives-landscaping-companies',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogBestAdCreativesForDentistsRoute =
+  BlogBestAdCreativesForDentistsRouteImport.update({
+    id: '/blog/best-ad-creatives-for-dentists',
+    path: '/blog/best-ad-creatives-for-dentists',
     getParentRoute: () => rootRouteImport,
   } as any)
 const BlogAiVsTraditionalAgencyCostComparisonRoute =
@@ -479,12 +562,17 @@ export interface FileRoutesByFullPath {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/blog/ai-vs-traditional-agency-cost-comparison': typeof BlogAiVsTraditionalAgencyCostComparisonRoute
+  '/blog/best-ad-creatives-for-dentists': typeof BlogBestAdCreativesForDentistsRoute
   '/blog/best-ad-creatives-landscaping-companies': typeof BlogBestAdCreativesLandscapingCompaniesRoute
   '/blog/facebook-ads-cost-local-businesses-2026': typeof BlogFacebookAdsCostLocalBusinesses2026Route
+  '/blog/facebook-ads-for-hvac-guide-2026': typeof BlogFacebookAdsForHvacGuide2026Route
   '/blog/google-ads-vs-facebook-ads-plumbers': typeof BlogGoogleAdsVsFacebookAdsPlumbersRoute
+  '/blog/google-display-ads-for-plumbers': typeof BlogGoogleDisplayAdsForPlumbersRoute
   '/blog/how-ai-changing-advertising': typeof BlogHowAiChangingAdvertisingRoute
+  '/blog/instagram-ads-for-restaurants': typeof BlogInstagramAdsForRestaurantsRoute
   '/blog/local-service-ads-med-spas-guide-2026': typeof BlogLocalServiceAdsMedSpasGuide2026Route
   '/blog/real-estate-ad-creative-ideas-2026': typeof BlogRealEstateAdCreativeIdeas2026Route
+  '/blog/roofing-marketing-ai-leads': typeof BlogRoofingMarketingAiLeadsRoute
   '/blog/seasonal-ad-strategies-hvac-year-round': typeof BlogSeasonalAdStrategiesHvacYearRoundRoute
   '/blog/top-5-ad-strategies-hvac': typeof BlogTop5AdStrategiesHvacRoute
   '/blog/why-local-businesses-switching-to-ai': typeof BlogWhyLocalBusinessesSwitchingToAiRoute
@@ -492,7 +580,9 @@ export interface FileRoutesByFullPath {
   '/case-studies/hvac': typeof CaseStudiesHvacRoute
   '/case-studies/landscaping': typeof CaseStudiesLandscapingRoute
   '/dashboard/creatives': typeof DashboardCreativesRoute
+  '/dashboard/onboarding': typeof DashboardOnboardingRoute
   '/dashboard/projects': typeof DashboardProjectsRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
   '/industries/auto-detailing': typeof IndustriesAutoDetailingRoute
   '/industries/dental': typeof IndustriesDentalRoute
@@ -503,12 +593,16 @@ export interface FileRoutesByFullPath {
   '/industries/real-estate': typeof IndustriesRealEstateRoute
   '/industries/restaurant': typeof IndustriesRestaurantRoute
   '/industries/roofing': typeof IndustriesRoofingRoute
+  '/locations/atlanta': typeof LocationsAtlantaRoute
   '/locations/austin': typeof LocationsAustinRoute
   '/locations/baltimore': typeof LocationsBaltimoreRoute
+  '/locations/boston': typeof LocationsBostonRoute
   '/locations/charlotte': typeof LocationsCharlotteRoute
+  '/locations/chicago': typeof LocationsChicagoRoute
   '/locations/cincinnati': typeof LocationsCincinnatiRoute
   '/locations/cleveland': typeof LocationsClevelandRoute
   '/locations/columbus': typeof LocationsColumbusRoute
+  '/locations/dallas': typeof LocationsDallasRoute
   '/locations/denver': typeof LocationsDenverRoute
   '/locations/houston': typeof LocationsHoustonRoute
   '/locations/indianapolis': typeof LocationsIndianapolisRoute
@@ -518,6 +612,7 @@ export interface FileRoutesByFullPath {
   '/locations/minneapolis': typeof LocationsMinneapolisRoute
   '/locations/nashville': typeof LocationsNashvilleRoute
   '/locations/orlando': typeof LocationsOrlandoRoute
+  '/locations/phoenix': typeof LocationsPhoenixRoute
   '/locations/pittsburgh': typeof LocationsPittsburghRoute
   '/locations/portland': typeof LocationsPortlandRoute
   '/locations/raleigh': typeof LocationsRaleighRoute
@@ -525,6 +620,7 @@ export interface FileRoutesByFullPath {
   '/locations/salt-lake-city': typeof LocationsSaltLakeCityRoute
   '/locations/san-antonio': typeof LocationsSanAntonioRoute
   '/locations/san-diego': typeof LocationsSanDiegoRoute
+  '/locations/seattle': typeof LocationsSeattleRoute
   '/locations/st-louis': typeof LocationsStLouisRoute
   '/locations/tampa': typeof LocationsTampaRoute
   '/admin/': typeof AdminIndexRoute
@@ -552,12 +648,17 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/blog/ai-vs-traditional-agency-cost-comparison': typeof BlogAiVsTraditionalAgencyCostComparisonRoute
+  '/blog/best-ad-creatives-for-dentists': typeof BlogBestAdCreativesForDentistsRoute
   '/blog/best-ad-creatives-landscaping-companies': typeof BlogBestAdCreativesLandscapingCompaniesRoute
   '/blog/facebook-ads-cost-local-businesses-2026': typeof BlogFacebookAdsCostLocalBusinesses2026Route
+  '/blog/facebook-ads-for-hvac-guide-2026': typeof BlogFacebookAdsForHvacGuide2026Route
   '/blog/google-ads-vs-facebook-ads-plumbers': typeof BlogGoogleAdsVsFacebookAdsPlumbersRoute
+  '/blog/google-display-ads-for-plumbers': typeof BlogGoogleDisplayAdsForPlumbersRoute
   '/blog/how-ai-changing-advertising': typeof BlogHowAiChangingAdvertisingRoute
+  '/blog/instagram-ads-for-restaurants': typeof BlogInstagramAdsForRestaurantsRoute
   '/blog/local-service-ads-med-spas-guide-2026': typeof BlogLocalServiceAdsMedSpasGuide2026Route
   '/blog/real-estate-ad-creative-ideas-2026': typeof BlogRealEstateAdCreativeIdeas2026Route
+  '/blog/roofing-marketing-ai-leads': typeof BlogRoofingMarketingAiLeadsRoute
   '/blog/seasonal-ad-strategies-hvac-year-round': typeof BlogSeasonalAdStrategiesHvacYearRoundRoute
   '/blog/top-5-ad-strategies-hvac': typeof BlogTop5AdStrategiesHvacRoute
   '/blog/why-local-businesses-switching-to-ai': typeof BlogWhyLocalBusinessesSwitchingToAiRoute
@@ -565,7 +666,9 @@ export interface FileRoutesByTo {
   '/case-studies/hvac': typeof CaseStudiesHvacRoute
   '/case-studies/landscaping': typeof CaseStudiesLandscapingRoute
   '/dashboard/creatives': typeof DashboardCreativesRoute
+  '/dashboard/onboarding': typeof DashboardOnboardingRoute
   '/dashboard/projects': typeof DashboardProjectsRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
   '/industries/auto-detailing': typeof IndustriesAutoDetailingRoute
   '/industries/dental': typeof IndustriesDentalRoute
@@ -576,12 +679,16 @@ export interface FileRoutesByTo {
   '/industries/real-estate': typeof IndustriesRealEstateRoute
   '/industries/restaurant': typeof IndustriesRestaurantRoute
   '/industries/roofing': typeof IndustriesRoofingRoute
+  '/locations/atlanta': typeof LocationsAtlantaRoute
   '/locations/austin': typeof LocationsAustinRoute
   '/locations/baltimore': typeof LocationsBaltimoreRoute
+  '/locations/boston': typeof LocationsBostonRoute
   '/locations/charlotte': typeof LocationsCharlotteRoute
+  '/locations/chicago': typeof LocationsChicagoRoute
   '/locations/cincinnati': typeof LocationsCincinnatiRoute
   '/locations/cleveland': typeof LocationsClevelandRoute
   '/locations/columbus': typeof LocationsColumbusRoute
+  '/locations/dallas': typeof LocationsDallasRoute
   '/locations/denver': typeof LocationsDenverRoute
   '/locations/houston': typeof LocationsHoustonRoute
   '/locations/indianapolis': typeof LocationsIndianapolisRoute
@@ -591,6 +698,7 @@ export interface FileRoutesByTo {
   '/locations/minneapolis': typeof LocationsMinneapolisRoute
   '/locations/nashville': typeof LocationsNashvilleRoute
   '/locations/orlando': typeof LocationsOrlandoRoute
+  '/locations/phoenix': typeof LocationsPhoenixRoute
   '/locations/pittsburgh': typeof LocationsPittsburghRoute
   '/locations/portland': typeof LocationsPortlandRoute
   '/locations/raleigh': typeof LocationsRaleighRoute
@@ -598,6 +706,7 @@ export interface FileRoutesByTo {
   '/locations/salt-lake-city': typeof LocationsSaltLakeCityRoute
   '/locations/san-antonio': typeof LocationsSanAntonioRoute
   '/locations/san-diego': typeof LocationsSanDiegoRoute
+  '/locations/seattle': typeof LocationsSeattleRoute
   '/locations/st-louis': typeof LocationsStLouisRoute
   '/locations/tampa': typeof LocationsTampaRoute
   '/admin': typeof AdminIndexRoute
@@ -628,12 +737,17 @@ export interface FileRoutesById {
   '/auth/login': typeof AuthLoginRoute
   '/auth/register': typeof AuthRegisterRoute
   '/blog/ai-vs-traditional-agency-cost-comparison': typeof BlogAiVsTraditionalAgencyCostComparisonRoute
+  '/blog/best-ad-creatives-for-dentists': typeof BlogBestAdCreativesForDentistsRoute
   '/blog/best-ad-creatives-landscaping-companies': typeof BlogBestAdCreativesLandscapingCompaniesRoute
   '/blog/facebook-ads-cost-local-businesses-2026': typeof BlogFacebookAdsCostLocalBusinesses2026Route
+  '/blog/facebook-ads-for-hvac-guide-2026': typeof BlogFacebookAdsForHvacGuide2026Route
   '/blog/google-ads-vs-facebook-ads-plumbers': typeof BlogGoogleAdsVsFacebookAdsPlumbersRoute
+  '/blog/google-display-ads-for-plumbers': typeof BlogGoogleDisplayAdsForPlumbersRoute
   '/blog/how-ai-changing-advertising': typeof BlogHowAiChangingAdvertisingRoute
+  '/blog/instagram-ads-for-restaurants': typeof BlogInstagramAdsForRestaurantsRoute
   '/blog/local-service-ads-med-spas-guide-2026': typeof BlogLocalServiceAdsMedSpasGuide2026Route
   '/blog/real-estate-ad-creative-ideas-2026': typeof BlogRealEstateAdCreativeIdeas2026Route
+  '/blog/roofing-marketing-ai-leads': typeof BlogRoofingMarketingAiLeadsRoute
   '/blog/seasonal-ad-strategies-hvac-year-round': typeof BlogSeasonalAdStrategiesHvacYearRoundRoute
   '/blog/top-5-ad-strategies-hvac': typeof BlogTop5AdStrategiesHvacRoute
   '/blog/why-local-businesses-switching-to-ai': typeof BlogWhyLocalBusinessesSwitchingToAiRoute
@@ -641,7 +755,9 @@ export interface FileRoutesById {
   '/case-studies/hvac': typeof CaseStudiesHvacRoute
   '/case-studies/landscaping': typeof CaseStudiesLandscapingRoute
   '/dashboard/creatives': typeof DashboardCreativesRoute
+  '/dashboard/onboarding': typeof DashboardOnboardingRoute
   '/dashboard/projects': typeof DashboardProjectsRoute
+  '/dashboard/referrals': typeof DashboardReferralsRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
   '/industries/auto-detailing': typeof IndustriesAutoDetailingRoute
   '/industries/dental': typeof IndustriesDentalRoute
@@ -652,12 +768,16 @@ export interface FileRoutesById {
   '/industries/real-estate': typeof IndustriesRealEstateRoute
   '/industries/restaurant': typeof IndustriesRestaurantRoute
   '/industries/roofing': typeof IndustriesRoofingRoute
+  '/locations/atlanta': typeof LocationsAtlantaRoute
   '/locations/austin': typeof LocationsAustinRoute
   '/locations/baltimore': typeof LocationsBaltimoreRoute
+  '/locations/boston': typeof LocationsBostonRoute
   '/locations/charlotte': typeof LocationsCharlotteRoute
+  '/locations/chicago': typeof LocationsChicagoRoute
   '/locations/cincinnati': typeof LocationsCincinnatiRoute
   '/locations/cleveland': typeof LocationsClevelandRoute
   '/locations/columbus': typeof LocationsColumbusRoute
+  '/locations/dallas': typeof LocationsDallasRoute
   '/locations/denver': typeof LocationsDenverRoute
   '/locations/houston': typeof LocationsHoustonRoute
   '/locations/indianapolis': typeof LocationsIndianapolisRoute
@@ -667,6 +787,7 @@ export interface FileRoutesById {
   '/locations/minneapolis': typeof LocationsMinneapolisRoute
   '/locations/nashville': typeof LocationsNashvilleRoute
   '/locations/orlando': typeof LocationsOrlandoRoute
+  '/locations/phoenix': typeof LocationsPhoenixRoute
   '/locations/pittsburgh': typeof LocationsPittsburghRoute
   '/locations/portland': typeof LocationsPortlandRoute
   '/locations/raleigh': typeof LocationsRaleighRoute
@@ -674,6 +795,7 @@ export interface FileRoutesById {
   '/locations/salt-lake-city': typeof LocationsSaltLakeCityRoute
   '/locations/san-antonio': typeof LocationsSanAntonioRoute
   '/locations/san-diego': typeof LocationsSanDiegoRoute
+  '/locations/seattle': typeof LocationsSeattleRoute
   '/locations/st-louis': typeof LocationsStLouisRoute
   '/locations/tampa': typeof LocationsTampaRoute
   '/admin/': typeof AdminIndexRoute
@@ -705,12 +827,17 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/blog/ai-vs-traditional-agency-cost-comparison'
+    | '/blog/best-ad-creatives-for-dentists'
     | '/blog/best-ad-creatives-landscaping-companies'
     | '/blog/facebook-ads-cost-local-businesses-2026'
+    | '/blog/facebook-ads-for-hvac-guide-2026'
     | '/blog/google-ads-vs-facebook-ads-plumbers'
+    | '/blog/google-display-ads-for-plumbers'
     | '/blog/how-ai-changing-advertising'
+    | '/blog/instagram-ads-for-restaurants'
     | '/blog/local-service-ads-med-spas-guide-2026'
     | '/blog/real-estate-ad-creative-ideas-2026'
+    | '/blog/roofing-marketing-ai-leads'
     | '/blog/seasonal-ad-strategies-hvac-year-round'
     | '/blog/top-5-ad-strategies-hvac'
     | '/blog/why-local-businesses-switching-to-ai'
@@ -718,7 +845,9 @@ export interface FileRouteTypes {
     | '/case-studies/hvac'
     | '/case-studies/landscaping'
     | '/dashboard/creatives'
+    | '/dashboard/onboarding'
     | '/dashboard/projects'
+    | '/dashboard/referrals'
     | '/dashboard/settings'
     | '/industries/auto-detailing'
     | '/industries/dental'
@@ -729,12 +858,16 @@ export interface FileRouteTypes {
     | '/industries/real-estate'
     | '/industries/restaurant'
     | '/industries/roofing'
+    | '/locations/atlanta'
     | '/locations/austin'
     | '/locations/baltimore'
+    | '/locations/boston'
     | '/locations/charlotte'
+    | '/locations/chicago'
     | '/locations/cincinnati'
     | '/locations/cleveland'
     | '/locations/columbus'
+    | '/locations/dallas'
     | '/locations/denver'
     | '/locations/houston'
     | '/locations/indianapolis'
@@ -744,6 +877,7 @@ export interface FileRouteTypes {
     | '/locations/minneapolis'
     | '/locations/nashville'
     | '/locations/orlando'
+    | '/locations/phoenix'
     | '/locations/pittsburgh'
     | '/locations/portland'
     | '/locations/raleigh'
@@ -751,6 +885,7 @@ export interface FileRouteTypes {
     | '/locations/salt-lake-city'
     | '/locations/san-antonio'
     | '/locations/san-diego'
+    | '/locations/seattle'
     | '/locations/st-louis'
     | '/locations/tampa'
     | '/admin/'
@@ -778,12 +913,17 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/blog/ai-vs-traditional-agency-cost-comparison'
+    | '/blog/best-ad-creatives-for-dentists'
     | '/blog/best-ad-creatives-landscaping-companies'
     | '/blog/facebook-ads-cost-local-businesses-2026'
+    | '/blog/facebook-ads-for-hvac-guide-2026'
     | '/blog/google-ads-vs-facebook-ads-plumbers'
+    | '/blog/google-display-ads-for-plumbers'
     | '/blog/how-ai-changing-advertising'
+    | '/blog/instagram-ads-for-restaurants'
     | '/blog/local-service-ads-med-spas-guide-2026'
     | '/blog/real-estate-ad-creative-ideas-2026'
+    | '/blog/roofing-marketing-ai-leads'
     | '/blog/seasonal-ad-strategies-hvac-year-round'
     | '/blog/top-5-ad-strategies-hvac'
     | '/blog/why-local-businesses-switching-to-ai'
@@ -791,7 +931,9 @@ export interface FileRouteTypes {
     | '/case-studies/hvac'
     | '/case-studies/landscaping'
     | '/dashboard/creatives'
+    | '/dashboard/onboarding'
     | '/dashboard/projects'
+    | '/dashboard/referrals'
     | '/dashboard/settings'
     | '/industries/auto-detailing'
     | '/industries/dental'
@@ -802,12 +944,16 @@ export interface FileRouteTypes {
     | '/industries/real-estate'
     | '/industries/restaurant'
     | '/industries/roofing'
+    | '/locations/atlanta'
     | '/locations/austin'
     | '/locations/baltimore'
+    | '/locations/boston'
     | '/locations/charlotte'
+    | '/locations/chicago'
     | '/locations/cincinnati'
     | '/locations/cleveland'
     | '/locations/columbus'
+    | '/locations/dallas'
     | '/locations/denver'
     | '/locations/houston'
     | '/locations/indianapolis'
@@ -817,6 +963,7 @@ export interface FileRouteTypes {
     | '/locations/minneapolis'
     | '/locations/nashville'
     | '/locations/orlando'
+    | '/locations/phoenix'
     | '/locations/pittsburgh'
     | '/locations/portland'
     | '/locations/raleigh'
@@ -824,6 +971,7 @@ export interface FileRouteTypes {
     | '/locations/salt-lake-city'
     | '/locations/san-antonio'
     | '/locations/san-diego'
+    | '/locations/seattle'
     | '/locations/st-louis'
     | '/locations/tampa'
     | '/admin'
@@ -853,12 +1001,17 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/blog/ai-vs-traditional-agency-cost-comparison'
+    | '/blog/best-ad-creatives-for-dentists'
     | '/blog/best-ad-creatives-landscaping-companies'
     | '/blog/facebook-ads-cost-local-businesses-2026'
+    | '/blog/facebook-ads-for-hvac-guide-2026'
     | '/blog/google-ads-vs-facebook-ads-plumbers'
+    | '/blog/google-display-ads-for-plumbers'
     | '/blog/how-ai-changing-advertising'
+    | '/blog/instagram-ads-for-restaurants'
     | '/blog/local-service-ads-med-spas-guide-2026'
     | '/blog/real-estate-ad-creative-ideas-2026'
+    | '/blog/roofing-marketing-ai-leads'
     | '/blog/seasonal-ad-strategies-hvac-year-round'
     | '/blog/top-5-ad-strategies-hvac'
     | '/blog/why-local-businesses-switching-to-ai'
@@ -866,7 +1019,9 @@ export interface FileRouteTypes {
     | '/case-studies/hvac'
     | '/case-studies/landscaping'
     | '/dashboard/creatives'
+    | '/dashboard/onboarding'
     | '/dashboard/projects'
+    | '/dashboard/referrals'
     | '/dashboard/settings'
     | '/industries/auto-detailing'
     | '/industries/dental'
@@ -877,12 +1032,16 @@ export interface FileRouteTypes {
     | '/industries/real-estate'
     | '/industries/restaurant'
     | '/industries/roofing'
+    | '/locations/atlanta'
     | '/locations/austin'
     | '/locations/baltimore'
+    | '/locations/boston'
     | '/locations/charlotte'
+    | '/locations/chicago'
     | '/locations/cincinnati'
     | '/locations/cleveland'
     | '/locations/columbus'
+    | '/locations/dallas'
     | '/locations/denver'
     | '/locations/houston'
     | '/locations/indianapolis'
@@ -892,6 +1051,7 @@ export interface FileRouteTypes {
     | '/locations/minneapolis'
     | '/locations/nashville'
     | '/locations/orlando'
+    | '/locations/phoenix'
     | '/locations/pittsburgh'
     | '/locations/portland'
     | '/locations/raleigh'
@@ -899,6 +1059,7 @@ export interface FileRouteTypes {
     | '/locations/salt-lake-city'
     | '/locations/san-antonio'
     | '/locations/san-diego'
+    | '/locations/seattle'
     | '/locations/st-louis'
     | '/locations/tampa'
     | '/admin/'
@@ -924,12 +1085,17 @@ export interface RootRouteChildren {
   AuthLoginRoute: typeof AuthLoginRoute
   AuthRegisterRoute: typeof AuthRegisterRoute
   BlogAiVsTraditionalAgencyCostComparisonRoute: typeof BlogAiVsTraditionalAgencyCostComparisonRoute
+  BlogBestAdCreativesForDentistsRoute: typeof BlogBestAdCreativesForDentistsRoute
   BlogBestAdCreativesLandscapingCompaniesRoute: typeof BlogBestAdCreativesLandscapingCompaniesRoute
   BlogFacebookAdsCostLocalBusinesses2026Route: typeof BlogFacebookAdsCostLocalBusinesses2026Route
+  BlogFacebookAdsForHvacGuide2026Route: typeof BlogFacebookAdsForHvacGuide2026Route
   BlogGoogleAdsVsFacebookAdsPlumbersRoute: typeof BlogGoogleAdsVsFacebookAdsPlumbersRoute
+  BlogGoogleDisplayAdsForPlumbersRoute: typeof BlogGoogleDisplayAdsForPlumbersRoute
   BlogHowAiChangingAdvertisingRoute: typeof BlogHowAiChangingAdvertisingRoute
+  BlogInstagramAdsForRestaurantsRoute: typeof BlogInstagramAdsForRestaurantsRoute
   BlogLocalServiceAdsMedSpasGuide2026Route: typeof BlogLocalServiceAdsMedSpasGuide2026Route
   BlogRealEstateAdCreativeIdeas2026Route: typeof BlogRealEstateAdCreativeIdeas2026Route
+  BlogRoofingMarketingAiLeadsRoute: typeof BlogRoofingMarketingAiLeadsRoute
   BlogSeasonalAdStrategiesHvacYearRoundRoute: typeof BlogSeasonalAdStrategiesHvacYearRoundRoute
   BlogTop5AdStrategiesHvacRoute: typeof BlogTop5AdStrategiesHvacRoute
   BlogWhyLocalBusinessesSwitchingToAiRoute: typeof BlogWhyLocalBusinessesSwitchingToAiRoute
@@ -945,12 +1111,16 @@ export interface RootRouteChildren {
   IndustriesRealEstateRoute: typeof IndustriesRealEstateRoute
   IndustriesRestaurantRoute: typeof IndustriesRestaurantRoute
   IndustriesRoofingRoute: typeof IndustriesRoofingRoute
+  LocationsAtlantaRoute: typeof LocationsAtlantaRoute
   LocationsAustinRoute: typeof LocationsAustinRoute
   LocationsBaltimoreRoute: typeof LocationsBaltimoreRoute
+  LocationsBostonRoute: typeof LocationsBostonRoute
   LocationsCharlotteRoute: typeof LocationsCharlotteRoute
+  LocationsChicagoRoute: typeof LocationsChicagoRoute
   LocationsCincinnatiRoute: typeof LocationsCincinnatiRoute
   LocationsClevelandRoute: typeof LocationsClevelandRoute
   LocationsColumbusRoute: typeof LocationsColumbusRoute
+  LocationsDallasRoute: typeof LocationsDallasRoute
   LocationsDenverRoute: typeof LocationsDenverRoute
   LocationsHoustonRoute: typeof LocationsHoustonRoute
   LocationsIndianapolisRoute: typeof LocationsIndianapolisRoute
@@ -960,6 +1130,7 @@ export interface RootRouteChildren {
   LocationsMinneapolisRoute: typeof LocationsMinneapolisRoute
   LocationsNashvilleRoute: typeof LocationsNashvilleRoute
   LocationsOrlandoRoute: typeof LocationsOrlandoRoute
+  LocationsPhoenixRoute: typeof LocationsPhoenixRoute
   LocationsPittsburghRoute: typeof LocationsPittsburghRoute
   LocationsPortlandRoute: typeof LocationsPortlandRoute
   LocationsRaleighRoute: typeof LocationsRaleighRoute
@@ -967,6 +1138,7 @@ export interface RootRouteChildren {
   LocationsSaltLakeCityRoute: typeof LocationsSaltLakeCityRoute
   LocationsSanAntonioRoute: typeof LocationsSanAntonioRoute
   LocationsSanDiegoRoute: typeof LocationsSanDiegoRoute
+  LocationsSeattleRoute: typeof LocationsSeattleRoute
   LocationsStLouisRoute: typeof LocationsStLouisRoute
   LocationsTampaRoute: typeof LocationsTampaRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -1060,6 +1232,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsStLouisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations/seattle': {
+      id: '/locations/seattle'
+      path: '/locations/seattle'
+      fullPath: '/locations/seattle'
+      preLoaderRoute: typeof LocationsSeattleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/locations/san-diego': {
       id: '/locations/san-diego'
       path: '/locations/san-diego'
@@ -1107,6 +1286,13 @@ declare module '@tanstack/react-router' {
       path: '/locations/pittsburgh'
       fullPath: '/locations/pittsburgh'
       preLoaderRoute: typeof LocationsPittsburghRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/phoenix': {
+      id: '/locations/phoenix'
+      path: '/locations/phoenix'
+      fullPath: '/locations/phoenix'
+      preLoaderRoute: typeof LocationsPhoenixRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/orlando': {
@@ -1172,6 +1358,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsDenverRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations/dallas': {
+      id: '/locations/dallas'
+      path: '/locations/dallas'
+      fullPath: '/locations/dallas'
+      preLoaderRoute: typeof LocationsDallasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/locations/columbus': {
       id: '/locations/columbus'
       path: '/locations/columbus'
@@ -1193,11 +1386,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsCincinnatiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations/chicago': {
+      id: '/locations/chicago'
+      path: '/locations/chicago'
+      fullPath: '/locations/chicago'
+      preLoaderRoute: typeof LocationsChicagoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/locations/charlotte': {
       id: '/locations/charlotte'
       path: '/locations/charlotte'
       fullPath: '/locations/charlotte'
       preLoaderRoute: typeof LocationsCharlotteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/boston': {
+      id: '/locations/boston'
+      path: '/locations/boston'
+      fullPath: '/locations/boston'
+      preLoaderRoute: typeof LocationsBostonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/baltimore': {
@@ -1212,6 +1419,13 @@ declare module '@tanstack/react-router' {
       path: '/locations/austin'
       fullPath: '/locations/austin'
       preLoaderRoute: typeof LocationsAustinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/atlanta': {
+      id: '/locations/atlanta'
+      path: '/locations/atlanta'
+      fullPath: '/locations/atlanta'
+      preLoaderRoute: typeof LocationsAtlantaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/roofing': {
@@ -1284,11 +1498,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSettingsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/referrals': {
+      id: '/dashboard/referrals'
+      path: '/referrals'
+      fullPath: '/dashboard/referrals'
+      preLoaderRoute: typeof DashboardReferralsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/projects': {
       id: '/dashboard/projects'
       path: '/projects'
       fullPath: '/dashboard/projects'
       preLoaderRoute: typeof DashboardProjectsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/dashboard/onboarding': {
+      id: '/dashboard/onboarding'
+      path: '/onboarding'
+      fullPath: '/dashboard/onboarding'
+      preLoaderRoute: typeof DashboardOnboardingRouteImport
       parentRoute: typeof DashboardRoute
     }
     '/dashboard/creatives': {
@@ -1340,6 +1568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSeasonalAdStrategiesHvacYearRoundRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/roofing-marketing-ai-leads': {
+      id: '/blog/roofing-marketing-ai-leads'
+      path: '/blog/roofing-marketing-ai-leads'
+      fullPath: '/blog/roofing-marketing-ai-leads'
+      preLoaderRoute: typeof BlogRoofingMarketingAiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/real-estate-ad-creative-ideas-2026': {
       id: '/blog/real-estate-ad-creative-ideas-2026'
       path: '/blog/real-estate-ad-creative-ideas-2026'
@@ -1354,6 +1589,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogLocalServiceAdsMedSpasGuide2026RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/instagram-ads-for-restaurants': {
+      id: '/blog/instagram-ads-for-restaurants'
+      path: '/blog/instagram-ads-for-restaurants'
+      fullPath: '/blog/instagram-ads-for-restaurants'
+      preLoaderRoute: typeof BlogInstagramAdsForRestaurantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/how-ai-changing-advertising': {
       id: '/blog/how-ai-changing-advertising'
       path: '/blog/how-ai-changing-advertising'
@@ -1361,11 +1603,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogHowAiChangingAdvertisingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/google-display-ads-for-plumbers': {
+      id: '/blog/google-display-ads-for-plumbers'
+      path: '/blog/google-display-ads-for-plumbers'
+      fullPath: '/blog/google-display-ads-for-plumbers'
+      preLoaderRoute: typeof BlogGoogleDisplayAdsForPlumbersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/google-ads-vs-facebook-ads-plumbers': {
       id: '/blog/google-ads-vs-facebook-ads-plumbers'
       path: '/blog/google-ads-vs-facebook-ads-plumbers'
       fullPath: '/blog/google-ads-vs-facebook-ads-plumbers'
       preLoaderRoute: typeof BlogGoogleAdsVsFacebookAdsPlumbersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/facebook-ads-for-hvac-guide-2026': {
+      id: '/blog/facebook-ads-for-hvac-guide-2026'
+      path: '/blog/facebook-ads-for-hvac-guide-2026'
+      fullPath: '/blog/facebook-ads-for-hvac-guide-2026'
+      preLoaderRoute: typeof BlogFacebookAdsForHvacGuide2026RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/facebook-ads-cost-local-businesses-2026': {
@@ -1380,6 +1636,13 @@ declare module '@tanstack/react-router' {
       path: '/blog/best-ad-creatives-landscaping-companies'
       fullPath: '/blog/best-ad-creatives-landscaping-companies'
       preLoaderRoute: typeof BlogBestAdCreativesLandscapingCompaniesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/best-ad-creatives-for-dentists': {
+      id: '/blog/best-ad-creatives-for-dentists'
+      path: '/blog/best-ad-creatives-for-dentists'
+      fullPath: '/blog/best-ad-creatives-for-dentists'
+      preLoaderRoute: typeof BlogBestAdCreativesForDentistsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/ai-vs-traditional-agency-cost-comparison': {
@@ -1512,7 +1775,9 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface DashboardRouteChildren {
   DashboardCreativesRoute: typeof DashboardCreativesRoute
+  DashboardOnboardingRoute: typeof DashboardOnboardingRoute
   DashboardProjectsRoute: typeof DashboardProjectsRoute
+  DashboardReferralsRoute: typeof DashboardReferralsRoute
   DashboardSettingsRoute: typeof DashboardSettingsRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardRequestsNewRoute: typeof DashboardRequestsNewRoute
@@ -1520,7 +1785,9 @@ interface DashboardRouteChildren {
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCreativesRoute: DashboardCreativesRoute,
+  DashboardOnboardingRoute: DashboardOnboardingRoute,
   DashboardProjectsRoute: DashboardProjectsRoute,
+  DashboardReferralsRoute: DashboardReferralsRoute,
   DashboardSettingsRoute: DashboardSettingsRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardRequestsNewRoute: DashboardRequestsNewRoute,
@@ -1546,17 +1813,22 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRegisterRoute: AuthRegisterRoute,
   BlogAiVsTraditionalAgencyCostComparisonRoute:
     BlogAiVsTraditionalAgencyCostComparisonRoute,
+  BlogBestAdCreativesForDentistsRoute: BlogBestAdCreativesForDentistsRoute,
   BlogBestAdCreativesLandscapingCompaniesRoute:
     BlogBestAdCreativesLandscapingCompaniesRoute,
   BlogFacebookAdsCostLocalBusinesses2026Route:
     BlogFacebookAdsCostLocalBusinesses2026Route,
+  BlogFacebookAdsForHvacGuide2026Route: BlogFacebookAdsForHvacGuide2026Route,
   BlogGoogleAdsVsFacebookAdsPlumbersRoute:
     BlogGoogleAdsVsFacebookAdsPlumbersRoute,
+  BlogGoogleDisplayAdsForPlumbersRoute: BlogGoogleDisplayAdsForPlumbersRoute,
   BlogHowAiChangingAdvertisingRoute: BlogHowAiChangingAdvertisingRoute,
+  BlogInstagramAdsForRestaurantsRoute: BlogInstagramAdsForRestaurantsRoute,
   BlogLocalServiceAdsMedSpasGuide2026Route:
     BlogLocalServiceAdsMedSpasGuide2026Route,
   BlogRealEstateAdCreativeIdeas2026Route:
     BlogRealEstateAdCreativeIdeas2026Route,
+  BlogRoofingMarketingAiLeadsRoute: BlogRoofingMarketingAiLeadsRoute,
   BlogSeasonalAdStrategiesHvacYearRoundRoute:
     BlogSeasonalAdStrategiesHvacYearRoundRoute,
   BlogTop5AdStrategiesHvacRoute: BlogTop5AdStrategiesHvacRoute,
@@ -1574,12 +1846,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesRealEstateRoute: IndustriesRealEstateRoute,
   IndustriesRestaurantRoute: IndustriesRestaurantRoute,
   IndustriesRoofingRoute: IndustriesRoofingRoute,
+  LocationsAtlantaRoute: LocationsAtlantaRoute,
   LocationsAustinRoute: LocationsAustinRoute,
   LocationsBaltimoreRoute: LocationsBaltimoreRoute,
+  LocationsBostonRoute: LocationsBostonRoute,
   LocationsCharlotteRoute: LocationsCharlotteRoute,
+  LocationsChicagoRoute: LocationsChicagoRoute,
   LocationsCincinnatiRoute: LocationsCincinnatiRoute,
   LocationsClevelandRoute: LocationsClevelandRoute,
   LocationsColumbusRoute: LocationsColumbusRoute,
+  LocationsDallasRoute: LocationsDallasRoute,
   LocationsDenverRoute: LocationsDenverRoute,
   LocationsHoustonRoute: LocationsHoustonRoute,
   LocationsIndianapolisRoute: LocationsIndianapolisRoute,
@@ -1589,6 +1865,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocationsMinneapolisRoute: LocationsMinneapolisRoute,
   LocationsNashvilleRoute: LocationsNashvilleRoute,
   LocationsOrlandoRoute: LocationsOrlandoRoute,
+  LocationsPhoenixRoute: LocationsPhoenixRoute,
   LocationsPittsburghRoute: LocationsPittsburghRoute,
   LocationsPortlandRoute: LocationsPortlandRoute,
   LocationsRaleighRoute: LocationsRaleighRoute,
@@ -1596,6 +1873,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocationsSaltLakeCityRoute: LocationsSaltLakeCityRoute,
   LocationsSanAntonioRoute: LocationsSanAntonioRoute,
   LocationsSanDiegoRoute: LocationsSanDiegoRoute,
+  LocationsSeattleRoute: LocationsSeattleRoute,
   LocationsStLouisRoute: LocationsStLouisRoute,
   LocationsTampaRoute: LocationsTampaRoute,
   BlogIndexRoute: BlogIndexRoute,
